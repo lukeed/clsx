@@ -7,6 +7,14 @@
   "unpkg": "dist/clsx.min.js",
   "main": "dist/clsx.js",
   "types": "clsx.d.ts",
+  "typesVersions": {
+    "*": {
+      "lite": [
+        "./clsx-lite.d.mts",
+        "./clsx-lite.d.ts"
+      ]
+    }
+  },
   "license": "MIT",
   "exports": {
     ".": {
@@ -21,11 +29,11 @@
     },
     "./lite": {
       "import": {
-        "types": "./clsx.d.mts",
+        "types": "./clsx-lite.d.mts",
         "default": "./dist/lite.mjs"
       },
       "default": {
-        "types": "./clsx.d.ts",
+        "types": "./clsx-lite.d.ts",
         "default": "./dist/lite.js"
       }
     }
