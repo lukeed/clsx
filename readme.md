@@ -149,6 +149,14 @@ clsx('text-base', props.active && 'text-primary', props.className);
 
 - [obj-str](https://github.com/lukeed/obj-str) - A smaller (96B) and similiar utility that only works with Objects.
 
+## Usage Trend
+
+[Usage Trend of clsx](https://npm-compare.com/clsx#timeRange=THREE_YEARS)
+  
+<a href="https://npm-compare.com/clsx#timeRange=THREE_YEARS" target="_blank">
+  <img src="https://npm-compare.com/img/npm-trend/THREE_YEARS/clsx.png" width="100%" alt="NPM Usage Trend of clsx" />
+</a>
+
 ## License
 
 MIT © [Luke Edwards](https://lukeed.com)
