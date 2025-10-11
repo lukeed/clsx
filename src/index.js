@@ -14,13 +14,8 @@ function toVal(mix) {
 					}
 				}
 			}
-		} else {
-			for (y in mix) {
-				if (mix[y]) {
-					str && (str += ' ');
-					str += y;
-				}
-			}
+		} else if (mix!=null) {
+			str += Object.keys(mix).join(' ')
 		}
 	}
 
