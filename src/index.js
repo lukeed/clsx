@@ -37,7 +37,7 @@ export function clsx() {
 			}
 		}
 	}
-	return str;
+	return str || undefined;
 }
 
 export default clsx;
