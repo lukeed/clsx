@@ -15,10 +15,14 @@ function toVal(mix) {
 				}
 			}
 		} else {
-			for (y in mix) {
-				if (mix[y]) {
-					str && (str += ' ');
-					str += y;
+			if (typeof mix.toString === 'function' && mix.toString !== Object.prototype.toString) {
+				str += mix.toString();
+			} else {
+				for (y in mix) {
+					if (mix[y]) {
+						str && (str += ' ');
+						str += y;
+					}
 				}
 			}
 		}

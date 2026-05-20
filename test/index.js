@@ -52,6 +52,17 @@ test('objects', () => {
 	assert.is(fn({ '-foo':1, '--bar':1 }), '-foo --bar');
 });
 
+test('objects (custom toString)', () => {
+	class CustomClass {
+		toString() {
+			return 'custom-class';
+		}
+	}
+
+	assert.is(fn({ toString: () => 'own-to-string' }), 'own-to-string');
+	assert.is(fn(new CustomClass()), 'custom-class');
+});
+
 test('objects (variadic)', () => {
 	assert.is(fn({}, {}), '');
 	assert.is(fn({ foo:1 }, { bar:2 }), 'foo bar');
