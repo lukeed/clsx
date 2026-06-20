@@ -13,6 +13,8 @@ This module is available in three formats:
 
 ```
 $ npm install --save clsx
+# or
+$ deno install clsx
 ```
 
 
