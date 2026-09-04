@@ -30,6 +30,13 @@
       }
     }
   },
+  "typesVersions": {
+    "*": {
+      "lite": [
+        "./clsx.d.ts"
+      ]
+    }
+  },
   "author": {
     "name": "Luke Edwards",
     "email": "luke.edwards05@gmail.com",
