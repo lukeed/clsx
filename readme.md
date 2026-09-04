@@ -105,6 +105,11 @@ clsx({ foo: true });
 //=> ""
 ```
 
+> **Note:** `clsx/lite` is exposed via the `exports` map. TypeScript projects
+> using `moduleResolution: "node"` need the `typesVersions` fallback (shipped
+> in this package) for types; for full `exports` support use
+> `moduleResolution: "bundler"`, `"nodenext"`, or `"node16"+`. See #92.
+
 ## Benchmarks
 
 For snapshots of cross-browser results, check out the [`bench`](bench) directory~!
