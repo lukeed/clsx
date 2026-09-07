@@ -3,4 +3,7 @@ export type ClassDictionary = Record<string, any>;
 export type ClassArray = ClassValue[];
 
 export function clsx(...inputs: ClassValue[]): string;
+export namespace clsx {
+	function arr(...inputs: ClassValue[]): string[];
+}
 export default clsx;

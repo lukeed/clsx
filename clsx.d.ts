@@ -3,6 +3,7 @@ declare namespace clsx {
 	type ClassDictionary = Record<string, any>;
 	type ClassArray = ClassValue[];
 	function clsx(...inputs: ClassValue[]): string;
+	function arr(...inputs: ClassValue[]): string[];
 }
 
 declare function clsx(...inputs: clsx.ClassValue[]): string;

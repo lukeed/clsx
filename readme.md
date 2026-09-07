@@ -66,6 +66,16 @@ clsx(true, false, '', null, undefined, 0, NaN);
 //=> ''
 ```
 
+### clsx.arr(...input)
+Returns: `Array<String>`
+
+The `arr` helper accepts the same inputs as `clsx`, returning one class name per array item. Whitespace-separated class names are split, making the result suitable for APIs such as `element.classList.add`.
+
+```js
+clsx.arr('foo', { bar:true }, false && 'baz');
+//=> ['foo', 'bar']
+```
+
 ## Modes
 
 There are multiple "versions" of `clsx` available, which allows you to bring only the functionality you need!

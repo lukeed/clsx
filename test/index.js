@@ -12,6 +12,8 @@ test('exports', () => {
 
 	assert.type(mod.default(), 'string', '~> returns string output');
 	assert.type(mod.clsx(), 'string', '~> returns string output');
+	assert.type(mod.clsx.arr, 'function', 'exports array helper');
+	assert.equal(mod.clsx.arr(), [], '~> returns array output');
 });
 
 test('strings', () => {
@@ -84,6 +86,12 @@ test('arrays (no `push` escape)', () => {
 	assert.is(fn({ pop:true }), 'pop');
 	assert.is(fn({ push:true }), 'push');
 	assert.is(fn('hello', { world:1, push:true }), 'hello world push');
+});
+
+test('array helper', () => {
+	assert.equal(fn.arr('foo', true && 'bar', false && 'baz'), ['foo', 'bar']);
+	assert.equal(fn.arr({ foo:true, bar:false }, ['baz', 0, ['bat']]), ['foo', 'baz', 'bat']);
+	assert.equal(fn.arr('foo bar', { 'baz qux':true }), ['foo', 'bar', 'baz', 'qux']);
 });
 
 test('functions', () => {
