@@ -18,9 +18,9 @@ $ npm install --save clsx
 
 ## Usage
 
+The package supports both a named `clsx` export and a default export.
+
 ```js
-import clsx from 'clsx';
-// or
 import { clsx } from 'clsx';
 
 // Strings (variadic)
@@ -28,7 +28,7 @@ clsx('foo', true && 'bar', 'baz');
 //=> 'foo bar baz'
 
 // Objects
-clsx({ foo:true, bar:false, baz:isTrue() });
+clsx({ foo:true, bar:false, baz:true });
 //=> 'foo baz'
 
 // Objects (variadic)
@@ -77,8 +77,6 @@ There are multiple "versions" of `clsx` available, which allows you to bring onl
 The default `clsx` module; see [API](#API) for info.
 
 ```js
-import { clsx } from 'clsx';
-// or
 import clsx from 'clsx';
 ```
 
@@ -93,8 +91,6 @@ Any non-string arguments are ignored!
 
 ```js
 import { clsx } from 'clsx/lite';
-// or
-import clsx from 'clsx/lite';
 
 // string
 clsx('hello', true && 'foo', false && 'bar');
