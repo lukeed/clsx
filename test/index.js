@@ -43,6 +43,17 @@ test('numbers (variadic)', () => {
 	assert.is(fn(1, 2), '1 2');
 });
 
+if (typeof BigInt === 'function') {
+	test('bigints', () => {
+		assert.is(fn(BigInt('9007199254740993')), '9007199254740993');
+		assert.is(fn(BigInt(0)), '');
+	});
+
+	test('bigints (nested)', () => {
+		assert.is(fn('foo', [BigInt(0), [BigInt(-2)]], BigInt(3)), 'foo -2 3');
+	});
+}
+
 test('objects', () => {
 	assert.is(fn({}), '');
 	assert.is(fn({ foo:true }), 'foo');
