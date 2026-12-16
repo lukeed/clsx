@@ -22,6 +22,8 @@ function toVal(mix) {
 				}
 			}
 		}
+	} else if (typeof mix === 'bigint') {
+		str += mix;
 	}
 
 	return str;
