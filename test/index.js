@@ -66,6 +66,16 @@ test('arrays', () => {
 	assert.is(fn(['foo', 0 && 'bar', 1 && 'baz']), 'foo baz');
 });
 
+test('arrays (reads each element once)', () => {
+	let reads = 0;
+	const values = ['foo', 'bar'];
+	Object.defineProperty(values, 0, {
+		get() { return ++reads === 1 ? 'foo' : 'baz'; }
+	});
+	assert.is(fn(values), 'foo bar');
+	assert.is(reads, 1);
+});
+
 test('arrays (nested)', () => {
 	assert.is(fn([[[]]]), '');
 	assert.is(fn([[['foo']]]), 'foo');

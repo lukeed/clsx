@@ -7,8 +7,8 @@ function toVal(mix) {
 		if (Array.isArray(mix)) {
 			var len=mix.length;
 			for (k=0; k < len; k++) {
-				if (mix[k]) {
-					if (y = toVal(mix[k])) {
+				if (y = mix[k]) {
+					if (y = toVal(y)) {
 						str && (str += ' ');
 						str += y;
 					}
