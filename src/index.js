@@ -1,43 +1,33 @@
-function toVal(mix) {
-	var k, y, str='';
-
-	if (typeof mix === 'string' || typeof mix === 'number') {
-		str += mix;
-	} else if (typeof mix === 'object') {
-		if (Array.isArray(mix)) {
-			var len=mix.length;
-			for (k=0; k < len; k++) {
-				if (mix[k]) {
-					if (y = toVal(mix[k])) {
-						str && (str += ' ');
-						str += y;
-					}
-				}
-			}
-		} else {
-			for (y in mix) {
-				if (mix[y]) {
-					str && (str += ' ');
-					str += y;
-				}
+function toSet(cls, set) {
+	if (typeof cls === 'string' || typeof cls === 'number') {
+		if (!cls) return set;
+		String(cls).split(/\s+/).forEach(c => {
+			if (c) set.add(c);
+		});
+	} else if (Array.isArray(cls)) {
+		for (var i = 0; i < cls.length; i++) {
+			toSet(cls[i], set);
+		}
+	} else if (typeof cls === 'object') {
+		for (var key in cls) {
+			if (cls[key]) {
+				set.add(key);
+			} else {
+				set.delete(key);
 			}
 		}
 	}
-
-	return str;
+	return set;
 }
 
 export function clsx() {
-	var i=0, tmp, x, str='', len=arguments.length;
+	var i = 0, len = arguments.length, set = new Set();
 	for (; i < len; i++) {
-		if (tmp = arguments[i]) {
-			if (x = toVal(tmp)) {
-				str && (str += ' ');
-				str += x
-			}
+		if (arguments[i]) {
+			toSet(arguments[i], set);
 		}
 	}
-	return str;
+	return [...set].join(' ');
 }
 
 export default clsx;

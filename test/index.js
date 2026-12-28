@@ -50,6 +50,9 @@ test('objects', () => {
 	assert.is(fn({ foo:'hiya', bar:1 }), 'foo bar');
 	assert.is(fn({ foo:1, bar:0, baz:1 }), 'foo baz');
 	assert.is(fn({ '-foo':1, '--bar':1 }), '-foo --bar');
+	assert.is(fn('foo', { foo: false }), '');
+	assert.is(fn({ foo: false }, 'foo'), 'foo');
+	assert.is(fn('foo bar', { foo: false }), 'bar');
 });
 
 test('objects (variadic)', () => {
